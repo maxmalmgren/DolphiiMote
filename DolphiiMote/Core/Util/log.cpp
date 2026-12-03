@@ -87,6 +87,9 @@ namespace dolphiimote
     *index++ = '\0';
 
     if(callback)
-      callback(std::string(buffer));
+    {
+      std::string message(buffer);
+      callback(message);
+    }
   }
 }

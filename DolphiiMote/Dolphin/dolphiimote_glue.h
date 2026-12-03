@@ -66,7 +66,7 @@ template <typename T>
 
 	  for(std::weak_ptr<T> &listener : listeners)
 	  {
-		  auto& locked = listener.lock();
+		  auto locked = listener.lock();
 		  resolved_func(locked.get(), arg1);
 	  }
 	}
@@ -80,7 +80,7 @@ template <typename T>
 
       for(std::weak_ptr<T> &listener : listeners)
 	    {
-		    auto& locked = listener.lock();
+		    auto locked = listener.lock();
 		    resolved_func(locked.get(), arg1, arg2);
 	    }
     }
@@ -94,7 +94,7 @@ template <typename T>
 
       for(std::weak_ptr<T> &listener : listeners)
 	    {
-        auto& locked = listener.lock();
+        auto locked = listener.lock();
         resolved_func(locked.get(), arg1, arg2, arg3, arg4);
       }
     }
